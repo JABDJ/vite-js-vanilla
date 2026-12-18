@@ -69,53 +69,53 @@ function extractKeySpecs(product) {
 function renderApp() {
   const app = document.querySelector('#app');
   app.innerHTML = `
-    <div class="min-h-screen bg-slate-950 text-white overflow-x-hidden">
+    <div class="min-h-screen bg-white text-slate-900 overflow-x-hidden">
       <!-- Hero Showcase Section -->
-      <section class="relative min-h-screen w-full flex items-center justify-center px-4 py-20" id="hero-showcase">
+      <section class="relative min-h-screen w-full flex items-center justify-center px-4 py-20 border-b border-slate-200" id="hero-showcase">
         ${renderHeroShowcase()}
       </section>
 
       <!-- Product Grid Section -->
-      <section class="relative w-full px-4 py-20 bg-slate-950" id="product-grid-section">
+      <section class="relative w-full px-4 py-20 bg-slate-50" id="product-grid-section">
         ${renderProductGridSection()}
       </section>
 
       <!-- Footer -->
-      <footer class="border-t border-slate-800 bg-slate-950/50 backdrop-blur-sm">
+      <footer class="border-t border-slate-200 bg-white">
         <div class="max-w-7xl mx-auto px-4 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
           <div class="flex items-center gap-3">
             <img src="./shopgle_cart2.png" class="h-10" alt="Logo">
-            <span class="text-xl font-bold bg-gradient-to-r from-red-500 to-amber-500 bg-clip-text text-transparent">arsistema</span>
+            <span class="text-xl font-bold text-slate-900">arsistema</span>
           </div>
           <p class="text-slate-500 text-sm">Componentes de alto rendimiento para gamers y profesionales</p>
           <div class="flex gap-4">
-            <a href="/datos (2).rar" class="text-slate-400 hover:text-red-400 transition text-sm">Datos</a>
-            <a href="/img (3).rar" class="text-slate-400 hover:text-red-400 transition text-sm">Imágenes</a>
+            <a href="/datos (2).rar" class="text-slate-400 hover:text-slate-700 transition text-sm">Datos</a>
+            <a href="/img (3).rar" class="text-slate-400 hover:text-slate-700 transition text-sm">Imágenes</a>
           </div>
         </div>
       </footer>
 
       <!-- Cart Sidebar -->
-      <aside id="carrito-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-slate-900 border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col">
-        <div class="p-6 border-b border-slate-800 flex justify-between items-center">
-          <h3 class="text-2xl font-bold">🛒 Tu Carrito</h3>
-          <button class="text-slate-400 hover:text-white transition" onclick="cerrarCarrito()">✕</button>
+      <aside id="carrito-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-white border-l border-slate-200 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col">
+        <div class="p-6 border-b border-slate-200 flex justify-between items-center">
+          <h3 class="text-2xl font-bold text-slate-900">Tu Carrito</h3>
+          <button class="text-slate-400 hover:text-slate-700 transition" onclick="cerrarCarrito()">✕</button>
         </div>
         <div id="carrito-items-container" class="flex-grow p-6 overflow-y-auto space-y-4"></div>
-        <div class="p-6 border-t border-slate-800 space-y-4">
-          <div class="flex justify-between items-center text-lg font-bold">
+        <div class="p-6 border-t border-slate-200 space-y-4">
+          <div class="flex justify-between items-center text-lg font-bold text-slate-900">
             <span>Total:</span>
-            <span id="carrito-total" class="text-red-400">$0.00</span>
+            <span id="carrito-total" class="text-slate-900">$0.00</span>
           </div>
           <div class="flex gap-3">
-            <button class="btn flex-1 bg-slate-800 hover:bg-slate-700" onclick="cerrarCarrito()">Seguir Comprando</button>
-            <button class="btn btn-primary flex-1 bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500" onclick="finalizarCompra()">Finalizar Compra</button>
+            <button class="btn flex-1 bg-slate-100 hover:bg-slate-200 text-slate-900" onclick="cerrarCarrito()">Seguir Comprando</button>
+            <button class="btn btn-primary flex-1 bg-slate-900 hover:bg-slate-700 text-white" onclick="finalizarCompra()">Finalizar Compra</button>
           </div>
         </div>
       </aside>
 
       <!-- Cart Overlay -->
-      <div id="cart-overlay" class="fixed inset-0 bg-black/50 z-40 hidden" onclick="cerrarCarrito()"></div>
+      <div id="cart-overlay" class="fixed inset-0 bg-black/30 z-40 hidden" onclick="cerrarCarrito()"></div>
 
       <!-- Product Detail Modal -->
       <div id="detail-modal-container"></div>
@@ -142,32 +142,21 @@ function renderHeroShowcase() {
   const categoryName = getCategoryName(product.category);
 
   return `
-    <div class="absolute inset-0" aria-hidden="true">
-      <!-- Background Gradient Orbs -->
-      <div class="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-red-600/15 rounded-full blur-3xl animate-blob-slow"></div>
-      <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-amber-500/15 rounded-full blur-3xl animate-blob-slow" style="animation-delay: -5s;"></div>
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-3xl animate-blob-slow" style="animation-delay: -10s;"></div>
-      <!-- Grid Pattern -->
-      <div class="absolute inset-0 opacity-3" id="hero-grid"></div>
-      <!-- Noise Texture -->
-      <div class="absolute inset-0 opacity-5" id="hero-noise"></div>
-    </div>
-
     <div class="relative z-10 w-full max-w-7xl mx-auto">
       <!-- Top Nav Bar -->
       <nav class="mb-12 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <img src="./shopgle_cart2.png" class="h-10" alt="Logo">
-          <span class="text-xl font-bold bg-gradient-to-r from-red-500 to-amber-500 bg-clip-text text-transparent hidden sm:block">arsistema</span>
+          <span class="text-xl font-bold text-slate-900 hidden sm:block">arsistema</span>
         </div>
         <div class="flex items-center gap-4">
-          <button class="btn-ghost text-slate-300 hover:text-white transition" onclick="scrollToProducts()">Catálogo</button>
-          <button class="btn-ghost text-slate-300 hover:text-white transition" onclick="scrollToProducts()">Categorías</button>
-          <button class="btn-ghost text-slate-300 hover:text-white transition" onclick="scrollToProducts()">Soporte</button>
+          <button class="btn-ghost text-slate-500 hover:text-slate-900 transition" onclick="scrollToProducts()">Catálogo</button>
+          <button class="btn-ghost text-slate-500 hover:text-slate-900 transition" onclick="scrollToProducts()">Categorías</button>
+          <button class="btn-ghost text-slate-500 hover:text-slate-900 transition" onclick="scrollToProducts()">Soporte</button>
           <div class="relative">
-            <button class="btn btn-primary flex items-center gap-2 bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500" onclick="abrirCarrito()">
+            <button class="btn btn-primary flex items-center gap-2 bg-slate-900 hover:bg-slate-700 text-white" onclick="abrirCarrito()">
               🛒 Carrito
-              <span class="badge badge-primary" id="carrito-badge">0</span>
+              <span class="badge badge-primary bg-slate-100 text-slate-900" id="carrito-badge">0</span>
             </button>
           </div>
         </div>
@@ -177,10 +166,10 @@ function renderHeroShowcase() {
       <div class="grid lg:grid-cols-2 gap-12 items-center">
         <!-- Left: Product Info & Animated Name -->
         <div class="relative">
-          <!-- Category Pill -->
-          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700 backdrop-blur-sm mb-6 animate-slide-up">
-            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-            <span class="text-sm font-medium text-slate-300 uppercase tracking-wider">${categoryName}</span>
+          <!-- Category Label -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-slate-700 text-sm font-medium mb-6 animate-slide-up">
+            <span class="w-2 h-2 rounded-full bg-slate-900"></span>
+            <span class="uppercase tracking-wider">${categoryName}</span>
           </div>
 
           <!-- Animated Product Name -->
@@ -200,9 +189,9 @@ function renderHeroShowcase() {
                   role="tab" 
                   aria-selected="${i === currentProductIndex}"
                   aria-label="${p.nombre}"
-                  class="switch-tab px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${i === currentProductIndex 
-                    ? 'bg-gradient-to-r from-red-600 to-amber-600 text-white shadow-lg shadow-red-500/30' 
-                    : 'bg-slate-800/50 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700'}"
+                  class="switch-tab px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${i === currentProductIndex 
+                    ? 'bg-slate-900 text-white shadow-sm' 
+                    : 'bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200 border border-slate-200'}"
                   data-index="${i}"
                 >
                   ${truncateName(p.nombre, 25)}
@@ -215,9 +204,9 @@ function renderHeroShowcase() {
           <div class="mb-8 animate-slide-up" style="animation-delay: 300ms" id="key-specs">
             <div class="flex flex-wrap gap-3">
               ${specs.map((spec, i) => `
-                <div class="spec-pill px-4 py-2.5 rounded-xl bg-slate-800/50 border border-slate-700 backdrop-blur-sm animate-stagger" style="animation-delay: ${300 + i * 50}ms">
-                  <span class="text-xs text-slate-400 uppercase tracking-wider">${spec.label}</span>
-                  <span class="ml-2 font-semibold text-white">${spec.value}</span>
+                <div class="spec-pill px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 animate-stagger" style="animation-delay: ${300 + i * 50}ms">
+                  <span class="text-xs text-slate-500 uppercase tracking-wider">${spec.label}</span>
+                  <span class="ml-2 font-semibold text-slate-900">${spec.value}</span>
                 </div>
               `).join('')}
             </div>
@@ -226,15 +215,15 @@ function renderHeroShowcase() {
           <!-- Price & CTA -->
           <div class="animate-slide-up" style="animation-delay: 400ms">
             <div class="flex items-baseline gap-4 mb-6">
-              <span class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-amber-400 to-red-400 bg-clip-text text-transparent" id="hero-price">${formatPrice(product.price)}</span>
-              <span class="text-slate-500 line-through text-lg">$${(product.price * 1.15).toFixed(2)}</span>
-              <span class="ml-auto px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-sm font-medium">-15% OFF</span>
+              <span class="text-4xl md:text-5xl font-bold text-slate-900" id="hero-price">${formatPrice(product.price)}</span>
+              <span class="text-slate-400 line-through text-lg">$${(product.price * 1.15).toFixed(2)}</span>
+              <span class="ml-auto px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm font-medium">-15% OFF</span>
             </div>
             <div class="flex flex-col sm:flex-row gap-4">
-              <button class="btn btn-primary w-full sm:w-auto py-4 px-8 text-lg font-semibold bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 shadow-lg shadow-red-500/30 transition-all duration-300 hover:scale-[1.02]" onclick="agregarAlCarrito(${productos.findIndex(p => p.nombre === product.nombre)}); mostrarNotificacion('✅ ${product.nombre} agregado al carrito')">
+              <button class="btn btn-primary w-full sm:w-auto py-4 px-8 text-lg font-semibold bg-slate-900 hover:bg-slate-700 text-white shadow-sm transition-colors" onclick="agregarAlCarrito(${productos.findIndex(p => p.nombre === product.nombre)}); mostrarNotificacion('✅ ${product.nombre} agregado al carrito')">
                 Añadir al Carrito
               </button>
-              <button class="btn w-full sm:w-auto py-4 px-8 text-lg font-medium bg-slate-800/50 border border-slate-700 hover:border-slate-600 hover:bg-slate-800 backdrop-blur-sm transition" onclick="abrirModalDetalles(${productos.findIndex(p => p.nombre === product.nombre)})">
+              <button class="btn w-full sm:w-auto py-4 px-8 text-lg font-medium bg-white border border-slate-300 hover:border-slate-400 hover:bg-slate-50 text-slate-900 transition-colors" onclick="abrirModalDetalles(${productos.findIndex(p => p.nombre === product.nombre)})">
                 Ver Detalles
               </button>
             </div>
@@ -255,53 +244,50 @@ function renderHeroShowcase() {
         <div class="relative animate-slide-right" style="animation-delay: 150ms" id="product-visual">
           <!-- Floating Product Image -->
           <div class="relative aspect-square max-w-md mx-auto" id="product-image-container">
-            <!-- Glow Rings -->
-            <div class="absolute inset-0 -inset-4 bg-gradient-to-r from-red-500/20 via-transparent to-amber-500/20 rounded-full blur-3xl animate-pulse-ring"></div>
-            <div class="absolute inset-0 -inset-8 bg-gradient-to-r from-cyan-500/10 via-transparent to-red-500/10 rounded-full blur-3xl animate-pulse-ring" style="animation-delay: -2s;"></div>
             
             <!-- Product Image -->
-            <div class="relative z-10 aspect-square" id="product-image-wrapper">
+            <div class="relative z-10 aspect-square bg-slate-50 rounded-xl p-8" id="product-image-wrapper">
               <img 
                 src="/img/productos2${product.img}" 
                 alt="${product.nombre}" 
-                class="w-full h-full object-contain drop-shadow-[0_50px_100px_rgba(0,0,0,0.5)]"
+                class="w-full h-full object-contain"
                 id="hero-product-img"
                 loading="eager"
               >
             </div>
 
             <!-- Rotation Indicator -->
-            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 text-slate-400 text-sm animate-bounce-subtle">
-              <svg class="w-5 h-5 animate-spin-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M23 12a11 11 0 11-22 0 11 11 0 0122 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 2v2m0 16v2"/></svg>
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 text-slate-400 text-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M23 12a11 11 0 11-22 0 11 11 0 0122 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 2v2m0 16v2"/></svg>
               <span>Arrastra para rotar</span>
             </div>
           </div>
 
           <!-- Carousel Controls -->
           <div class="mt-8 flex items-center justify-center gap-4" id="carousel-controls">
-            <button class="carousel-btn p-3 rounded-full bg-slate-800/50 border border-slate-700 hover:border-slate-600 hover:bg-slate-800 transition" id="prev-btn" aria-label="Producto anterior">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            <button class="carousel-btn p-3 rounded-full bg-slate-100 border border-slate-200 hover:border-slate-300 hover:bg-slate-200 transition" id="prev-btn" aria-label="Producto anterior">
+              <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
             </button>
             
-            <!-- Progress Dial / Dots -->
+            <!-- Progress Dots -->
             <div class="flex items-center gap-3" id="progress-indicator">
               ${featuredProducts.map((_, i) => `
-                <button class="progress-dot w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === currentProductIndex ? 'bg-gradient-to-r from-red-500 to-amber-500 w-8' : 'bg-slate-600 hover:bg-slate-500'}" data-index="${i}" aria-label="Ir a producto ${i + 1}"></button>
+                <button class="progress-dot w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === currentProductIndex ? 'bg-slate-900 w-8' : 'bg-slate-300 hover:bg-slate-400'}" data-index="${i}" aria-label="Ir a producto ${i + 1}"></button>
               `).join('')}
             </div>
 
-            <button class="carousel-btn p-3 rounded-full bg-slate-800/50 border border-slate-700 hover:border-slate-600 hover:bg-slate-800 transition" id="next-btn" aria-label="Siguiente producto">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            <button class="carousel-btn p-3 rounded-full bg-slate-100 border border-slate-200 hover:border-slate-300 hover:bg-slate-200 transition" id="next-btn" aria-label="Siguiente producto">
+              <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </button>
           </div>
 
           <!-- Autoplay Toggle -->
           <div class="mt-6 flex items-center justify-center gap-3">
-            <button class="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 transition" id="autoplay-toggle" aria-label="Pausar reproducción automática">
+            <button class="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition" id="autoplay-toggle" aria-label="Pausar reproducción automática">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" id="autoplay-icon"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span class="text-sm" id="autoplay-text">Auto</span>
             </button>
-            <div class="h-px w-32 bg-gradient-to-r from-transparent via-slate-700 to-transparent"></div>
+            <div class="h-px w-32 bg-slate-200"></div>
             <span class="text-xs text-slate-500">${currentProductIndex + 1} / ${featuredProducts.length}</span>
           </div>
         </div>
@@ -309,7 +295,7 @@ function renderHeroShowcase() {
 
       <!-- Scroll Indicator -->
       <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-scroll-bounce" id="scroll-indicator">
-        <div class="flex flex-col items-center gap-2 text-slate-500">
+        <div class="flex flex-col items-center gap-2 text-slate-400">
           <span class="text-xs uppercase tracking-wider">Explorar catálogo</span>
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
         </div>
@@ -319,12 +305,10 @@ function renderHeroShowcase() {
 }
 
 function renderAnimatedName(name) {
-  // Split name into words, create layered effect
   const words = name.split(' ');
-  const maxLength = Math.max(...words.map(w => w.length));
   
   return words.map((word, wordIndex) => `
-    <div class="name-layer absolute left-0 top-1/2 -translate-y-1/2 whitespace-nowrap" style="z-index: ${10 - wordIndex}; opacity: ${wordIndex === 0 ? 1 : 0.15}; transform: translateY(${wordIndex * 8}px);">
+    <div class="name-layer absolute left-0 top-1/2 -translate-y-1/2 whitespace-nowrap" style="z-index: ${10 - wordIndex}; opacity: ${wordIndex === 0 ? 1 : 0.2}; transform: translateY(${wordIndex * 8}px);">
       ${word.split('').map((char, charIndex) => `
         <span class="inline-block name-char" style="animation-delay: ${wordIndex * 200 + charIndex * 40}ms">${char === ' ' ? '&nbsp;' : char}</span>
       `).join('')}
@@ -342,22 +326,22 @@ function renderProductGridSection() {
     <div class="max-w-7xl mx-auto">
       <!-- Section Header -->
       <div class="mb-12 text-center animate-slide-up">
-        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700 backdrop-blur-sm mb-4">
-          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-          <span class="text-sm font-medium text-slate-300 uppercase tracking-wider">Catálogo Completo</span>
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-slate-700 text-sm font-medium mb-4">
+          <span class="w-2 h-2 rounded-full bg-slate-900"></span>
+          <span class="uppercase tracking-wider">Catálogo Completo</span>
         </span>
-        <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4">
-          Todos nuestros <span class="bg-gradient-to-r from-red-500 to-amber-500 bg-clip-text text-transparent">componentes</span>
+        <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 text-slate-900">
+          Todos nuestros <span class="text-slate-600">componentes</span>
         </h2>
-        <p class="text-lg text-slate-400 max-w-2xl mx-auto">Más de ${productos.length} productos en ${categorias.length} categorías para tu setup perfecto</p>
+        <p class="text-lg text-slate-500 max-w-2xl mx-auto">Más de ${productos.length} productos en ${categorias.length} categorías para tu setup perfecto</p>
       </div>
 
       <!-- Category Filter -->
       <div class="mb-10 animate-slide-up" style="animation-delay: 100ms" id="category-filter">
         <div class="flex flex-wrap gap-2 justify-center" role="tablist">
-          <button role="tab" aria-selected="true" class="filter-tab px-5 py-2.5 rounded-full text-sm font-medium bg-gradient-to-r from-red-600 to-amber-600 text-white shadow-lg shadow-red-500/30" data-category="all">Todos</button>
+          <button role="tab" aria-selected="true" class="filter-tab px-5 py-2.5 rounded-full text-sm font-medium bg-slate-900 text-white shadow-sm" data-category="all">Todos</button>
           ${categorias.map(cat => `
-            <button role="tab" class="filter-tab px-5 py-2.5 rounded-full text-sm font-medium bg-slate-800/50 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700 transition" data-category="${cat.id}">${cat.nombre}</button>
+            <button role="tab" class="filter-tab px-5 py-2.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200 border border-slate-200 transition" data-category="${cat.id}">${cat.nombre}</button>
           `).join('')}
         </div>
       </div>
@@ -369,7 +353,7 @@ function renderProductGridSection() {
 
       <!-- View More -->
       <div class="mt-12 text-center animate-fade-in" style="animation-delay: 200ms">
-        <button class="btn btn-ghost text-lg px-8 py-3 border-slate-700 hover:border-red-500 hover:text-red-400 transition" onclick="scrollToTop()">
+        <button class="btn btn-ghost text-lg px-8 py-3 border-slate-300 hover:border-slate-400 hover:text-slate-700 transition" onclick="scrollToTop()">
           Volver al inicio
           <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
         </button>
@@ -380,47 +364,37 @@ function renderProductGridSection() {
 
 function renderProductCard(producto, index) {
   const categoryName = getCategoryName(producto.category);
-  const categoryColors = {
-    1: 'from-blue-500 to-blue-600', 2: 'from-cyan-500 to-cyan-600', 3: 'from-purple-500 to-purple-600',
-    4: 'from-indigo-500 to-indigo-600', 5: 'from-green-500 to-green-600', 6: 'from-red-500 to-red-600',
-    7: 'from-amber-500 to-amber-600', 8: 'from-pink-500 to-pink-600', 9: 'from-orange-500 to-orange-600',
-    10: 'from-rose-500 to-rose-600', 11: 'from-slate-500 to-slate-600'
-  };
-  const gradient = categoryColors[producto.category] || categoryColors[1];
 
   return `
-    <article class="product-card group relative bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden backdrop-blur-xl transition-all duration-500 hover:border-slate-700 hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] animate-stagger" style="animation-delay: ${index * 30}ms" tabindex="0">
+    <article class="product-card group relative bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm transition-all duration-300 hover:border-slate-300 hover:shadow-lg animate-stagger" style="animation-delay: ${index * 30}ms" tabindex="0" data-index="${productos.indexOf(producto)}">
       <!-- Image Container -->
-      <div class="relative aspect-square overflow-hidden p-6 bg-slate-950/50">
+      <div class="relative aspect-square overflow-hidden p-6 bg-slate-50">
         <img 
           src="/img/productos2${producto.img}" 
           alt="${producto.nombre}" 
-          class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
+          class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
-          onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect fill=%22%230f172a%22 width=%22200%22 height=%22200%22/%3E%3Ctext fill=%22%23475569%22 font-size=%2214%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EImagen no disponible%3C/text%3E%3C/svg%3E'"
+          onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect fill=%22%23f1f5f9%22 width=%22200%22 height=%22200%22/%3E%3Ctext fill=%22%2394a3b8%22 font-size=%2214%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3EImagen no disponible%3C/text%3E%3C/svg%3E'"
         >
         <!-- Category Badge -->
-        <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gradient-to-r ${gradient} text-white text-xs font-bold">
+        <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold">
           ${categoryName}
         </div>
         <!-- Quick Add Button -->
-        <button class="absolute bottom-3 right-3 p-2 rounded-full bg-slate-900/80 border border-slate-700 text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-600 hover:border-red-500 hover:text-white" onclick="event.stopPropagation(); agregarAlCarrito(${index}); mostrarNotificacion('✅ ${producto.nombre} agregado')">
+        <button class="absolute bottom-3 right-3 p-2 rounded-full bg-white/90 border border-slate-200 text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-slate-900 hover:border-slate-900 hover:text-white" onclick="event.stopPropagation(); agregarAlCarrito(${productos.indexOf(producto)}); mostrarNotificacion('✅ ${producto.nombre} agregado')">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
         </button>
       </div>
 
       <!-- Info -->
       <div class="p-6">
-        <h3 class="font-bold text-lg mb-1 line-clamp-1 group-hover:text-red-400 transition-colors">${producto.nombre}</h3>
-        <p class="text-sm text-slate-400 mb-3">${categoryName}</p>
+        <h3 class="font-bold text-lg mb-1 line-clamp-1 group-hover:text-slate-700 transition-colors">${producto.nombre}</h3>
+        <p class="text-sm text-slate-500 mb-3">${categoryName}</p>
         <div class="flex items-baseline justify-between">
-          <span class="text-2xl font-bold bg-gradient-to-r from-amber-400 to-red-400 bg-clip-text text-transparent">${formatPrice(producto.price)}</span>
-          <button class="btn btn-primary px-4 py-2 text-sm bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500" onclick="event.stopPropagation(); abrirModalDetalles(${index})">Ver</button>
+          <span class="text-2xl font-bold text-slate-900">${formatPrice(producto.price)}</span>
+          <button class="btn btn-primary px-4 py-2 text-sm bg-slate-900 hover:bg-slate-700 text-white" onclick="event.stopPropagation(); abrirModalDetalles(${productos.indexOf(producto)})">Ver</button>
         </div>
       </div>
-
-      <!-- Hover Glow -->
-      <div class="absolute inset-0 bg-gradient-to-t from-red-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl"></div>
     </article>
   `;
 }
@@ -502,28 +476,6 @@ function initHeroShowcase() {
     const img = document.getElementById('hero-product-img');
     if (img) img.style.transform = 'perspective(1000px) rotateY(0) rotateX(0) scale(1)';
   });
-
-  // Parallax on Hero Background
-  const hero = document.getElementById('hero-showcase');
-  if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let ticking = false;
-    hero.addEventListener('mousemove', (e) => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const rect = hero.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        document.querySelectorAll('#hero-showcase .animate-blob-slow').forEach((blob, i) => {
-          const factor = (i + 1) * 20;
-          blob.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
-        });
-        const grid = document.getElementById('hero-grid');
-        if (grid) grid.style.transform = `translate(${x * 30}px, ${y * 30}px)`;
-        ticking = false;
-      });
-    });
-  }
 }
 
 function switchProduct(index) {
@@ -552,16 +504,13 @@ function updateHeroShowcase() {
 
   // Update switcher tabs
   document.querySelectorAll('.switch-tab').forEach((tab, i) => {
-    tab.classList.toggle('bg-gradient-to-r', i === currentProductIndex);
-    tab.classList.toggle('from-red-600', i === currentProductIndex);
-    tab.classList.toggle('to-amber-600', i === currentProductIndex);
+    tab.classList.toggle('bg-slate-900', i === currentProductIndex);
     tab.classList.toggle('text-white', i === currentProductIndex);
-    tab.classList.toggle('shadow-lg', i === currentProductIndex);
-    tab.classList.toggle('shadow-red-500/30', i === currentProductIndex);
-    tab.classList.toggle('bg-slate-800/50', i !== currentProductIndex);
-    tab.classList.toggle('text-slate-300', i !== currentProductIndex);
+    tab.classList.toggle('shadow-sm', i === currentProductIndex);
+    tab.classList.toggle('bg-slate-100', i !== currentProductIndex);
+    tab.classList.toggle('text-slate-600', i !== currentProductIndex);
     tab.classList.toggle('border', i !== currentProductIndex);
-    tab.classList.toggle('border-slate-700', i !== currentProductIndex);
+    tab.classList.toggle('border-slate-200', i !== currentProductIndex);
     tab.setAttribute('aria-selected', i === currentProductIndex);
   });
 
@@ -571,9 +520,9 @@ function updateHeroShowcase() {
     specsContainer.innerHTML = `
       <div class="flex flex-wrap gap-3">
         ${specs.map((spec, i) => `
-          <div class="spec-pill px-4 py-2.5 rounded-xl bg-slate-800/50 border border-slate-700 backdrop-blur-sm animate-stagger" style="animation-delay: ${i * 50}ms">
-            <span class="text-xs text-slate-400 uppercase tracking-wider">${spec.label}</span>
-            <span class="ml-2 font-semibold text-white">${spec.value}</span>
+          <div class="spec-pill px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 animate-stagger" style="animation-delay: ${i * 50}ms">
+            <span class="text-xs text-slate-500 uppercase tracking-wider">${spec.label}</span>
+            <span class="ml-2 font-semibold text-slate-900">${spec.value}</span>
           </div>
         `).join('')}
       </div>
@@ -599,12 +548,10 @@ function updateHeroShowcase() {
 
   // Update progress dots
   document.querySelectorAll('.progress-dot').forEach((dot, i) => {
-    dot.classList.toggle('bg-gradient-to-r', i === currentProductIndex);
-    dot.classList.toggle('from-red-500', i === currentProductIndex);
-    dot.classList.toggle('to-amber-500', i === currentProductIndex);
+    dot.classList.toggle('bg-slate-900', i === currentProductIndex);
     dot.classList.toggle('w-8', i === currentProductIndex);
-    dot.classList.toggle('bg-slate-600', i !== currentProductIndex);
-    dot.classList.remove('hover:bg-slate-500');
+    dot.classList.toggle('bg-slate-300', i !== currentProductIndex);
+    dot.classList.remove('hover:bg-slate-400');
   });
 
   // Update counter
@@ -647,11 +594,11 @@ function setupGlobalListeners() {
       
       // Update active tab
       document.querySelectorAll('.filter-tab').forEach(t => {
-        t.classList.remove('bg-gradient-to-r', 'from-red-600', 'to-amber-600', 'text-white', 'shadow-lg', 'shadow-red-500/30');
-        t.classList.add('bg-slate-800/50', 'text-slate-300', 'border', 'border-slate-700');
+        t.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+        t.classList.add('bg-slate-100', 'text-slate-600', 'border', 'border-slate-200');
       });
-      tab.classList.add('bg-gradient-to-r', 'from-red-600', 'to-amber-600', 'text-white', 'shadow-lg', 'shadow-red-500/30');
-      tab.classList.remove('bg-slate-800/50', 'text-slate-300', 'border', 'border-slate-700');
+      tab.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+      tab.classList.remove('bg-slate-100', 'text-slate-600', 'border', 'border-slate-200');
     });
   });
 
@@ -659,14 +606,14 @@ function setupGlobalListeners() {
   document.querySelectorAll('.product-card').forEach(card => {
     card.addEventListener('click', (e) => {
       if (e.target.closest('button')) return;
-      const index = parseInt(card.dataset.index) || Array.from(card.parentNode.children).indexOf(card);
-      abrirModalDetalles(index);
+      const index = parseInt(card.dataset.index);
+      if (!isNaN(index)) abrirModalDetalles(index);
     });
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        const index = parseInt(card.dataset.index) || Array.from(card.parentNode.children).indexOf(card);
-        abrirModalDetalles(index);
+        const index = parseInt(card.dataset.index);
+        if (!isNaN(index)) abrirModalDetalles(index);
       }
     });
   });
@@ -678,14 +625,14 @@ function filterProducts(category) {
 
   let filtered = category === 'all' ? productos : productos.filter(p => p.category == category);
   
-  grid.innerHTML = filtered.map((producto, index) => renderProductCard(producto, productos.indexOf(producto))).join('');
+  grid.innerHTML = filtered.map((producto) => renderProductCard(producto, productos.indexOf(producto))).join('');
   
   // Re-attach listeners
   grid.querySelectorAll('.product-card').forEach(card => {
     card.addEventListener('click', (e) => {
       if (e.target.closest('button')) return;
-      const idx = productos.findIndex(p => p.nombre === card.querySelector('h3').textContent);
-      if (idx !== -1) abrirModalDetalles(idx);
+      const idx = parseInt(card.dataset.index);
+      if (!isNaN(idx)) abrirModalDetalles(idx);
     });
   });
 }
@@ -728,7 +675,7 @@ window.cerrarCarrito = function() {
 window.finalizarCompra = function() {
   if (carrito.length === 0) return;
   const total = carrito.reduce((sum, item) => sum + item.price * item.cantidad, 0);
-  alert(`🎉 ¡Compra realizada!\nTotal: ${formatPrice(total)}\n¡Gracias!`);
+  alert(`¡Compra realizada!\nTotal: ${formatPrice(total)}\n¡Gracias!`);
   carrito = [];
   actualizarCarrito();
   cerrarCarrito();
@@ -740,22 +687,22 @@ function renderCarrito() {
   const badge = document.getElementById('carrito-badge');
   
   if (carrito.length === 0) {
-    container.innerHTML = `<div class="text-center py-12"><p class="text-lg mb-2">Carrito vacío</p><p class="text-slate-500">Añade componentes para empezar</p></div>`;
+    container.innerHTML = `<div class="text-center py-12"><p class="text-lg mb-2 text-slate-900">Carrito vacío</p><p class="text-slate-500">Añade componentes para empezar</p></div>`;
   } else {
     container.innerHTML = carrito.map((item, i) => `
-      <div class="flex gap-4 p-3 bg-slate-800/50 rounded-xl border border-slate-700">
+      <div class="flex gap-4 p-3 bg-slate-50 rounded-xl border border-slate-200">
         <img src="/img/productos2${item.img}" alt="${item.nombre}" class="w-16 h-16 object-contain rounded-lg">
         <div class="flex-1 min-w-0">
-          <p class="font-medium truncate">${item.nombre}</p>
-          <p class="text-sm text-slate-400">${formatPrice(item.price)} c/u</p>
+          <p class="font-medium truncate text-slate-900">${item.nombre}</p>
+          <p class="text-sm text-slate-500">${formatPrice(item.price)} c/u</p>
           <div class="flex items-center gap-2 mt-2">
             <button class="btn btn-xs btn-ghost" onclick="decrementarCantidad(${i})">−</button>
-            <span class="font-semibold w-8 text-center">${item.cantidad}</span>
+            <span class="font-semibold w-8 text-center text-slate-900">${item.cantidad}</span>
             <button class="btn btn-xs btn-ghost" onclick="incrementarCantidad(${i})">+</button>
-            <span class="ml-auto font-bold text-red-400">${formatPrice(item.price * item.cantidad)}</span>
+            <span class="ml-auto font-bold text-slate-900">${formatPrice(item.price * item.cantidad)}</span>
           </div>
         </div>
-        <button class="btn btn-ghost btn-sm text-error" onclick="eliminarDelCarrito(${i})">🗑️</button>
+        <button class="btn btn-ghost btn-sm text-slate-500 hover:text-slate-700" onclick="eliminarDelCarrito(${i})">🗑️</button>
       </div>
     `).join('');
   }
@@ -780,32 +727,32 @@ window.abrirModalDetalles = function(index) {
       <div class="modal-box max-w-4xl">
         <button class="btn btn-ghost btn-circle absolute right-4 top-4" onclick="cerrarModalDetalles()">✕</button>
         <div class="grid md:grid-cols-2 gap-8">
-          <div class="relative aspect-square bg-slate-900/50 rounded-2xl p-8">
+          <div class="relative aspect-square bg-slate-50 rounded-2xl p-8">
             <img src="/img/productos2${producto.img}" alt="${producto.nombre}" class="w-full h-full object-contain">
           </div>
           <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-gradient-to-r from-red-600 to-amber-600 text-white text-xs font-bold mb-4">${categoryName}</span>
-            <h3 class="text-3xl font-bold mb-2">${producto.nombre}</h3>
-            <p class="text-3xl font-bold bg-gradient-to-r from-amber-400 to-red-400 bg-clip-text text-transparent mb-6">${formatPrice(producto.price)}</p>
-            <p class="text-slate-300 mb-6">${producto.description}</p>
+            <span class="inline-block px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold mb-4">${categoryName}</span>
+            <h3 class="text-3xl font-bold mb-2 text-slate-900">${producto.nombre}</h3>
+            <p class="text-3xl font-bold text-slate-900 mb-6">${formatPrice(producto.price)}</p>
+            <p class="text-slate-600 mb-6">${producto.description}</p>
             
             <div class="mb-6">
-              <h4 class="font-semibold mb-3">Especificaciones</h4>
+              <h4 class="font-semibold mb-3 text-slate-900">Especificaciones</h4>
               <div class="grid grid-cols-2 gap-3">
                 ${specs.map(spec => `
-                  <div class="p-3 bg-slate-800/50 rounded-xl border border-slate-700">
-                    <p class="text-xs text-slate-400 uppercase tracking-wider">${spec.label}</p>
-                    <p class="font-semibold">${spec.value}</p>
+                  <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <p class="text-xs text-slate-500 uppercase tracking-wider">${spec.label}</p>
+                    <p class="font-semibold text-slate-900">${spec.value}</p>
                   </div>
                 `).join('')}
               </div>
             </div>
 
             <div class="flex gap-4">
-              <button class="btn btn-primary flex-1 py-4 text-lg bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500" onclick="agregarAlCarrito(${index}); cerrarModalDetalles(); mostrarNotificacion('✅ Añadido al carrito')">
+              <button class="btn btn-primary flex-1 py-4 text-lg bg-slate-900 hover:bg-slate-700 text-white" onclick="agregarAlCarrito(${index}); cerrarModalDetalles(); mostrarNotificacion('✅ Añadido al carrito')">
                 Añadir al Carrito
               </button>
-              <button class="btn flex-1 py-4 text-lg bg-slate-800 border border-slate-700 hover:border-slate-600" onclick="cerrarModalDetalles()">Cancelar</button>
+              <button class="btn flex-1 py-4 text-lg bg-white border border-slate-300 hover:border-slate-400 hover:bg-slate-50 text-slate-900" onclick="cerrarModalDetalles()">Cancelar</button>
             </div>
           </div>
         </div>
@@ -824,8 +771,8 @@ window.cerrarModalDetalles = function() {
 // --- Notifications ---
 function mostrarNotificacion(mensaje) {
   const notif = document.createElement('div');
-  notif.className = 'fixed bottom-6 right-6 z-50 px-6 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white shadow-xl animate-slide-up';
-  notif.innerHTML = `<div class="flex items-center gap-3"><span class="text-green-400">✓</span><span>${mensaje}</span></div>`;
+  notif.className = 'fixed bottom-6 right-6 z-50 px-6 py-3 rounded-xl bg-slate-900 text-white shadow-xl animate-slide-up border border-slate-700';
+  notif.innerHTML = `<div class="flex items-center gap-3"><span class="text-green-500">✓</span><span>${mensaje}</span></div>`;
   document.body.appendChild(notif);
   setTimeout(() => { notif.style.opacity = '0'; notif.style.transform = 'translateY(20px)'; setTimeout(() => notif.remove(), 300); }, 3000);
 }
@@ -842,43 +789,31 @@ window.scrollToTop = function() {
 // --- Styles ---
 function getShowcaseStyles() {
   return `
-    @keyframes blob-slow { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(30px,-30px) scale(1.05)} 66%{transform:translate(-20px,20px) scale(0.95)} }
     @keyframes slide-up { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
     @keyframes slide-right { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
     @keyframes fade-in { from{opacity:0} to{opacity:1} }
     @keyframes stagger { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
-    @keyframes pulse-ring { 0%,100%{opacity:0.3;transform:scale(1)} 50%{opacity:0.1;transform:scale(1.15)} }
-    @keyframes spin-slow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
     @keyframes scroll-bounce { 0%,20%,50%,80%,100%{transform:translateX(-50%) translateY(0)} 40%{transform:translateX(-50%) translateY(-8px)} 60%{transform:translateX(-50%) translateY(-4px)} }
     @keyframes name-char-in { 0%{opacity:0;transform:translateY(100%)} 100%{opacity:1;transform:translateY(0)} }
 
-    .animate-blob-slow { animation: blob-slow 20s ease-in-out infinite; }
     .animate-slide-up { animation: slide-up 0.8s ease-out forwards; opacity: 0; }
     .animate-slide-right { animation: slide-right 0.8s ease-out forwards; opacity: 0; }
     .animate-fade-in { animation: fade-in 1s ease-out forwards; opacity: 0; }
     .animate-stagger { animation: stagger 0.6s ease-out forwards; opacity: 0; }
-    .animate-pulse-ring { animation: pulse-ring 4s ease-in-out infinite; }
-    .animate-spin-slow { animation: spin-slow 20s linear infinite; }
     .animate-scroll-bounce { animation: scroll-bounce 2.5s ease-in-out infinite; }
     .name-char { display: inline-block; animation: name-char-in 0.6s cubic-bezier(0.16,1,0.3,1) forwards; opacity: 0; }
     .name-layer { transition: opacity 0.3s ease, transform 0.3s ease; }
 
-    /* Grid Pattern */
-    #hero-grid { background-image: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px); background-size: 80px 80px; animation: grid-move 30s linear infinite; }
-    @keyframes grid-move { 0%{background-position:0 0} 100%{background-position:80px 80px} }
-    #hero-noise { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); animation: noise-move 0.2s infinite; }
-    @keyframes noise-move { 0%{transform:translate(0,0)} 10%{transform:translate(-5%,-10%)} 20%{transform:translate(-10%,5%)} 30%{transform:translate(5%,-10%)} 40%{transform:translate(-5%,15%)} 50%{transform:translate(-10%,5%)} 60%{transform:translate(15%,0)} 70%{transform:translate(0,10%)} 80%{transform:translate(-15%,0)} 90%{transform:translate(10%,5%)} 100%{transform:translate(5%,0)} }
-
     /* Product Card */
     .product-card { cursor: pointer; perspective: 1000px; }
-    .product-card:focus-visible { outline: 2px solid #ef4444; outline-offset: 2px; }
-    .product-card img { transition: transform 0.7s cubic-bezier(0.4,0,0.2,1); }
-    .product-card:hover img { transform: scale(1.08); }
+    .product-card:focus-visible { outline: 2px solid #1e293b; outline-offset: 2px; }
+    .product-card img { transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); }
+    .product-card:hover img { transform: scale(1.05); }
 
     /* Carousel Buttons */
     .carousel-btn { transition: all 0.2s ease; }
-    .carousel-btn:hover { background: #1f2937; border-color: #ef4444; transform: scale(1.1); }
-    .carousel-btn:focus-visible { outline: 2px solid #ef4444; outline-offset: 2px; }
+    .carousel-btn:hover { background: #f1f5f9; border-color: #cbd5e1; transform: scale(1.05); }
+    .carousel-btn:focus-visible { outline: 2px solid #1e293b; outline-offset: 2px; }
 
     /* Progress Dots */
     .progress-dot { transition: all 0.3s cubic-bezier(0.4,0,0.2,1); }
@@ -886,22 +821,18 @@ function getShowcaseStyles() {
 
     /* Filter Tabs */
     .filter-tab { transition: all 0.2s ease; }
-    .filter-tab:focus-visible { outline: 2px solid #ef4444; outline-offset: 2px; }
+    .filter-tab:focus-visible { outline: 2px solid #1e293b; outline-offset: 2px; }
 
     /* Switch Tabs */
     .switch-tab { transition: all 0.3s cubic-bezier(0.4,0,0.2,1); }
-    .switch-tab:hover:not(.bg-gradient-to-r) { border-color: #374151; }
+    .switch-tab:hover:not(.bg-slate-900) { border-color: #cbd5e1; background: #f1f5f9; }
 
     /* Spec Pills */
     .spec-pill { transition: all 0.2s ease; }
-    .spec-pill:hover { border-color: #374151; transform: translateY(-2px); }
-
-    /* Scrollbar Hide */
-    .scrollbar-hide::-webkit-scrollbar { display: none; }
-    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    .spec-pill:hover { border-color: #cbd5e1; transform: translateY(-2px); }
 
     /* Modal */
-    .modal::backdrop { background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); }
+    .modal::backdrop { background: rgba(0,0,0,0.5); }
 
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
